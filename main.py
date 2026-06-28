@@ -54,8 +54,61 @@ def main():
   # Запускаем проверку
   test_functions()
 
+  # RSA
+  
+  print("\n" + "ДЕМОНСТРАЦИЯ RSA")
+    
+  # Ввод p и q
+  p = int(input("Введите простое число p:"))
+  while not is_prime(p):
+    print("Ошибка: p должно быть простым!")
+    p = int(input("Введите p:"))
+    
+  q = int(input("Введите простое число q:"))
+  while not is_prime(q):
+    print("Ошибка: q должно быть простым!")
+    q = int(input("Введите q:"))
+    
+  # Вычисление
+  n = p * q
+  phi = (p - 1) * (q - 1)
+  print(f"\n" + "n = {n}, φ(n) = {phi}")
+    
+  # Выбор e
+  e = 2
+  while nod(e, phi) != 1:
+    e += 1
+  print(f"e = {e}")
+    
+  # Поиск d
+  d = 1
+  while (d * e) % phi != 1:
+    d += 1
+  print(f"d = {d}")
+
+  print("\nРезультат:")
+  print("n =", n)
+  print("phi =", phi)
+  print("e =", e)
+  print("d =", d)
+  print(f"Открытый ключ: {{{e}, {n}}}")
+  print(f"Закрытый ключ: {{{d}, {n}}}")
+    
+  # Шифрование
+  M = int(input("\n" + "Введите сообщение M: "))
+  C = (M ** e) % n
+  print(f"Зашифровано: {M}^{e} mod {n} = {C}")
+    
+  # Расшифрование
+  M2 = (C ** d) % n
+  print(f"Расшифровано: {C}^{d} mod {n} = {M2}")
+    
+  if M == M2:
+    print("\nУСПЕХ!")
+  else:
+    print("\nОШИБКА!")
+  
   print("\n" + "ПРОГРАММА ЗАГРУЖЕНА УСПЕШНО!")
-  print("ЗАПУСК АЛГОРИТМОВ")
 
 # ЗАПУСК ПРОГРАММЫ
 
